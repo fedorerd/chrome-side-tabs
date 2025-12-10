@@ -1,0 +1,25 @@
+{
+  "name": "SideTabs",
+  "description": "Manage your Chrome tabs in a side panel",
+  "version": "0.1",
+  "{{chrome}}.manifest_version": 3,
+  "{{firefox}}.manifest_version": 2,
+  "icons": {
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  },
+  "{{chrome}}.action": {
+    "default_title": "Navigate with SideTabs"
+  },
+  "{{firefox}}.browser_action": {
+    "default_title": "SideTabs"
+  },
+  "permissions": ["tabs", "tabGroups", "sidePanel"],
+  "background": {
+    "{{chrome}}.service_worker": "src/background.ts",
+    "{{firefox}}.scripts": ["src/background.ts"]
+  },
+  "{{chrome}}.side_panel": {
+    "default_path": "src/sidepanel.html"
+  }
+}
